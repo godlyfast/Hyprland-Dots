@@ -153,7 +153,7 @@ for key, dir in pairs({ F9 = "l", F10 = "r", F11 = "u", F12 = "d" }) do
 end
 
 -- Apps
-bind("SUPER SHIFT", "T", exec_cmd("thunderbird"), { description = "email (Thunderbird)" })
+bind("SUPER SHIFT", "T", exec_cmd("betterbird"), { description = "email (Betterbird)" })
 bind("SUPER SHIFT", "C", exec_cmd("google-chrome-stable"), { description = "Chrome browser" })
 unbind("SUPER SHIFT", "B") -- stock: static Rainbow Border
 bind("SUPER SHIFT", "B", exec_cmd("firefox"), { description = "Firefox browser" })
