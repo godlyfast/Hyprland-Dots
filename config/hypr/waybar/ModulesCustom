@@ -240,16 +240,16 @@
 	"on-click-right": "swaync-client -d -sw",
 	"escape": true,
 },
-// NOTE:! This is mainly for Arch and Arch Based Distros  depend: pacman-contrib
-// Other Distro dont have notifications but can use to check for update for any other distro
+// Arch update count (pacman-contrib, AUR helper and Flatpak).
 "custom/updater": {
 	"format": " {}",
-	"exec": "checkupdates | wc -l",
-	"exec-if": "[[ $(checkupdates | wc -l) ]]",
-	"interval": 43200, // (Arch Linux will try to check 12 hrs interval only
+	"exec": "$HOME/.config/hypr/scripts/Distro_update.sh --count",
+	"interval": 43200,
+	"signal": 4,
+	"exec-on-event": false,
 	"on-click": "$HOME/.config/hypr/scripts/Distro_update.sh",
 	"tooltip": true,
-	"tooltip-format": "Left Click: Update System\nArch (w/ notification)\nFedora, OpenSuse, Debian/Ubuntu click to update",
+	"tooltip-format": "Left Click: Update Arch packages, AUR and Flatpaks\nCount includes Flatpak apps and runtimes",
 },
 // Separators
 "custom/separator#dot": {
