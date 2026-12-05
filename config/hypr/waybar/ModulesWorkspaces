@@ -235,7 +235,7 @@
 		"title<.*qwen.*>": "󰚩 ",
 		"title<.*Gemini.*>": "󰚩 ",
 		"class<subl>": "󰅳 ",
-		"class<slack>": " ",
+		"class<slack|com\\.slack\\.Slack>": " ",
 
 		"class<mpv>": " ",
 		"class<celluloid|Zoom>": " ",
