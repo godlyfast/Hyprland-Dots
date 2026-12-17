@@ -92,22 +92,31 @@ hyprctl clients -j | jq '.[] | {class: .class, title: .title, workspace: .worksp
   "class<brave-browser>": "<span foreground='#ff5722'>🦁</span> "
   ```
 
-### EasyCLIProxyAPI's monochrome icon
+### EasyCLIProxyAPI and Meetily monochrome icons
 
-The `class<EasyCLIProxyAPI>` rule uses the bundled `EasyCLIProxyAPI-Icon.ttf`
-at 115% of the workspace label size. The outline inherits the workspace text
-color. See `config/hypr/waybar/EasyCLIProxyAPI-Icon.LICENSE` for upstream artwork
-provenance.
+The `class<EasyCLIProxyAPI>` and `class<[Mm]eetily>` rules use the bundled
+`EasyCLIProxyAPI-Icon.ttf` and `Meetily-Icon.ttf` fonts, respectively, at 115%
+of the workspace label size. EasyCLIProxyAPI's outline and Meetily's pencil
+inherit the workspace text color. See
+`config/hypr/waybar/EasyCLIProxyAPI-Icon.LICENSE` and
+`config/hypr/waybar/Meetily-Icon.LICENSE` for upstream artwork provenance.
 
-After deploying the Waybar files on a new machine, register the font once:
+After deploying the Waybar files, register both fonts in your user font
+directory. This is safe on a fresh installation, when upgrading with
+EasyCLIProxyAPI already linked, and on repeated runs; existing files are not
+overwritten:
 
 ```bash
 waybar_dir="${XDG_CONFIG_HOME:-$HOME/.config}/hypr/waybar"
 font_dir="${XDG_DATA_HOME:-$HOME/.local/share}/fonts"
-test -f "$waybar_dir/EasyCLIProxyAPI-Icon.ttf" &&
-  mkdir -p "$font_dir" &&
-  ln -sT "$waybar_dir/EasyCLIProxyAPI-Icon.ttf" "$font_dir/EasyCLIProxyAPI-Icon.ttf" &&
-  fc-cache "$font_dir"
+mkdir -p "$font_dir"
+for font in EasyCLIProxyAPI-Icon.ttf Meetily-Icon.ttf; do
+  test -f "$waybar_dir/$font" || continue
+  [[ "$font_dir/$font" -ef "$waybar_dir/$font" ]] && continue
+  [[ ! -e "$font_dir/$font" && ! -L "$font_dir/$font" ]] &&
+    ln -sT "$waybar_dir/$font" "$font_dir/$font"
+done
+fc-cache "$font_dir"
 ```
 
 Restart Waybar from the Hyprland session to pick up the new font:
