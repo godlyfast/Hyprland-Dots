@@ -95,7 +95,9 @@ local startup_commands = {
 
   -- ===== Local (godlyfast fork) =====
   -- (RainbowBorders.sh needs no entry: system RainbowBordersStartup.sh runs it.)
-  "rog-control-center",
+  -- ROG only registers its tray icon once. Don't block the proxy if Waybar is down.
+  "gdbus wait --session org.kde.StatusNotifierWatcher && exec rog-control-center --autostart --background",
+  "gdbus wait --session -t 30 org.kde.StatusNotifierWatcher; exec easycliproxyapi --autostart",
   -- Was stock in configs/Startup_Apps.conf; upstream's Lua startup no longer starts it.
   "blueman-applet",
   -- Memory pressure monitor (warns before systemd-oomd kills the session)
